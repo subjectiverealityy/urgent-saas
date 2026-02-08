@@ -1,4 +1,4 @@
-export const listItems = [{
+const listItems = [{
   id: '0',
   value: `Daddy's website`
 }, {
@@ -25,4 +25,6 @@ export const listItems = [{
 }, {
   id: '8',
   value: `Ndara work`
-}]
+}];
+
+export const editableList = listItems;
