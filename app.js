@@ -2,6 +2,7 @@ import {c} from './console-log.js';
 import { editableList } from './list-items.js';
 
 let currentPage = 0;
+renderListItems();
 const pageCount = 3;
 
 // log whether the right side or left side was clicked
@@ -19,6 +20,7 @@ document.querySelector('body')
         currentPage = 0;
       }
       c(currentPage);
+      renderListItems();
     } else if (clickedPosition < leftSideEnd) {
       c('Left side clicked');
       currentPage --;
@@ -26,16 +28,25 @@ document.querySelector('body')
         currentPage = pageCount - 1;
       }
       c(currentPage);
+      renderListItems();
     }
   });
 
-// load HTML list using JavaScript
-let listHTML = '';
-editableList.forEach((listItem) => {
-  listHTML += `
-    <li>
-      ${listItem.value}
-    </li>
-  `
-});
-document.querySelector('.js-list').innerHTML = listHTML;
+function renderListItems() {
+  // render fixed number of list items per page
+  const listItemsPerPageCount = 5;
+  const startIndex = currentPage * listItemsPerPageCount;
+  const endIndex = startIndex + listItemsPerPageCount - 1;
+
+  // load HTML list using JavaScript
+  let listHTML = '';
+  const currentPageListItems = editableList.slice(startIndex, endIndex + 1);
+  currentPageListItems.forEach((listItem) => {
+    listHTML += `
+      <li>
+        ${listItem.value}
+      </li>
+    `
+  });
+  document.querySelector('.js-list').innerHTML = listHTML;
+}
