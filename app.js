@@ -1,13 +1,8 @@
 import {c} from './console-log.js';
 import { editableList } from './list-items.js';
 
-const pages = [0, 1, 2];
-const initialPage = pages[0];
-c(initialPage);
-
 let currentPage = 0;
 const pageCount = 3;
-
 
 // log whether the right side or left side was clicked
 // and cycle through pages in a loop when click event fires
