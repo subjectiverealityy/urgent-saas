@@ -39,8 +39,12 @@ function renderListItems() {
   const endIndex = startIndex + listItemsPerPageCount - 1;
 
   // load HTML list using JavaScript
+  // and log when there are no list items on the current page
   let listHTML = '';
   const currentPageListItems = editableList.slice(startIndex, endIndex + 1);
+  if (currentPageListItems.every(listItem => listItem === '')) {
+    console.log('There are no list items on the current page.');
+  }
   currentPageListItems.forEach((listItem) => {
     listHTML += `
       <li>
