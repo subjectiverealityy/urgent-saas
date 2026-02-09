@@ -7,35 +7,57 @@ const listItemsPerPage = 5;
 const pageCount = Math.ceil(editableList.length / listItemsPerPage);
 renderListItems();
 
+// refactor page change code into a function
+function changePage(nextPage) {
+  if (nextPage === 'nextPage') {
+    c('Right side clicked');
+    currentPage ++;
+    if (currentPage >= pageCount) {
+      currentPage = 0;
+    } 
+  } else if (nextPage == 'previousPage') {
+    c('Left side clicked');
+    currentPage --;
+      if (currentPage < 0) {
+      currentPage = pageCount - 1;
+    }
+  }
+}
+
 // log whether the right side or left side was clicked
 // and cycle through pages in a loop when click event fires
 document.querySelector('body')
-  .addEventListener('click', (viewport) => {
+  .addEventListener('pointerup', (event) => {
     const webpageWidth = window.innerWidth;
-    const clickedPosition = viewport.clientX;
+    const clickedPosition = event.clientX;
     const rightSideStart = 0.7 * webpageWidth;
     const leftSideEnd = 0.3 * webpageWidth;
     if (clickedPosition > rightSideStart) {
-      c('Right side clicked');
-      currentPage ++;
-      if (currentPage >= pageCount) {
-        currentPage = 0;
-      }
+      changePage('nextPage');
       c(currentPage);
       renderListItems();
     } else if (clickedPosition < leftSideEnd) {
-      c('Left side clicked');
-      currentPage --;
-       if (currentPage < 0) {
-        currentPage = pageCount - 1;
-      }
+      changePage('previousPage');
       c(currentPage);
       renderListItems();
     }
     localStorage.setItem('currentPage', currentPage);
   });
 
-  
+// change page when arrow key is pressed
+document.querySelector('body')
+  .addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowRight') {
+      changePage('nextPage');
+      c(currentPage);
+      renderListItems();
+    } else if (event.key === 'ArrowLeft') {
+      changePage('previousPage');
+      c(currentPage);
+      renderListItems();
+    }
+    localStorage.setItem('currentPage', currentPage); 
+});
 
 function renderListItems() {
   // render fixed number of list items per page
