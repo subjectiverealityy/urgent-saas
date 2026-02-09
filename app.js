@@ -1,7 +1,7 @@
 import {c} from './console-log.js';
 import { listItems } from './list-items.js';
 
-let currentPage = 0;
+let currentPage = Number(localStorage.getItem('currentPage')) || 0;
 const editableList = listItems;
 const listItemsPerPage = 5;
 const pageCount = Math.ceil(editableList.length / listItemsPerPage);
@@ -32,6 +32,7 @@ document.querySelector('body')
       c(currentPage);
       renderListItems();
     }
+    localStorage.setItem('currentPage', currentPage);
   });
 
   
