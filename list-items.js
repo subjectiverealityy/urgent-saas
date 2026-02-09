@@ -1,7 +1,7 @@
 // user input santisation pending
 // so that they can safely input ', ", `, <, > and &
 
-const listItems = [{
+export const listItems = [{
   id: '0',
   value: `Daddy's website`
 }, {
@@ -29,5 +29,3 @@ const listItems = [{
   id: '8',
   value: `Ndara work`
 }];
-
-export const editableList = listItems;

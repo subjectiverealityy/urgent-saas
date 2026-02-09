@@ -1,9 +1,11 @@
 import {c} from './console-log.js';
-import { editableList } from './list-items.js';
+import { listItems } from './list-items.js';
 
 let currentPage = 0;
+const editableList = listItems;
+const listItemsPerPage = 5;
+const pageCount = Math.ceil(editableList.length / listItemsPerPage);
 renderListItems();
-const pageCount = 3;
 
 // log whether the right side or left side was clicked
 // and cycle through pages in a loop when click event fires
@@ -32,19 +34,15 @@ document.querySelector('body')
     }
   });
 
+  
+
 function renderListItems() {
   // render fixed number of list items per page
-  const listItemsPerPageCount = 5;
-  const startIndex = currentPage * listItemsPerPageCount;
-  const endIndex = startIndex + listItemsPerPageCount - 1;
-
-  // load HTML list using JavaScript
-  // and log when there are no list items on the current page
+  // and load HTML list using JavaScript
+  const startIndex = currentPage * listItemsPerPage;
+  const endIndex = startIndex + listItemsPerPage - 1;
   let listHTML = '';
   const currentPageListItems = editableList.slice(startIndex, endIndex + 1);
-  if (currentPageListItems.every(listItem => listItem === '')) {
-    console.log('There are no list items on the current page.');
-  }
   currentPageListItems.forEach((listItem) => {
     listHTML += `
       <li>
